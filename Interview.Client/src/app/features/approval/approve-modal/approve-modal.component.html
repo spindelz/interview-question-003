@@ -1,0 +1,27 @@
+<div *ngIf="isOpen" class="modal-overlay">
+  <div class="modal-box">
+    <!-- Header -->
+    <div class="modal-header">
+      <span>ยืนยันการอนุมัติ</span>
+    </div>
+
+    <!-- Body -->
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">เหตุผล :</label>
+        <textarea
+          [(ngModel)]="reason"
+          rows="4"
+          class="form-textarea"
+          placeholder="กรุณากรอกเหตุผลการอนุมัติ..."
+        ></textarea>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="modal-footer">
+      <button class="btn-approve" (click)="onConfirm()">อนุมัติ</button>
+      <button class="btn-cancel" (click)="onCancel()">ยกเลิก</button>
+    </div>
+  </div>
+</div>

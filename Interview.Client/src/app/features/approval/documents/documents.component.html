@@ -1,0 +1,112 @@
+<div class="page-wrapper">
+
+  <!-- Page Header -->
+  <div class="page-card">
+
+    <!-- Title Bar -->
+    <div class="title-bar">
+      <span>IT 03-1</span>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-bar">
+      <button
+        id="btn-approve"
+        class="btn-approve"
+        [disabled]="!canActOnSelection"
+        [class.btn-disabled]="!canActOnSelection"
+        (click)="openApproveModal()"
+      >
+        อนุมัติ
+      </button>
+      <button
+        id="btn-reject"
+        class="btn-reject"
+        [disabled]="!canActOnSelection"
+        [class.btn-disabled]="!canActOnSelection"
+        (click)="openRejectModal()"
+      >
+        ไม่อนุมัติ
+      </button>
+    </div>
+
+    <!-- Alert Messages -->
+    <div *ngIf="successMessage" class="alert-success">
+      {{ successMessage }}
+    </div>
+    <div *ngIf="errorMessage" class="alert-error">
+      {{ errorMessage }}
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="isLoading()" class="loading-bar">
+      <div class="loading-spinner"></div>
+      <span>กำลังโหลดข้อมูล...</span>
+    </div>
+
+    <!-- Table -->
+    <div *ngIf="!isLoading()" class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th class="col-checkbox">
+              <input
+                type="checkbox"
+                id="chk-all"
+                [checked]="isAllSelected()"
+                (change)="toggleSelectAll()"
+                class="checkbox"
+              />
+            </th>
+            <th>รายการ</th>
+            <th>เหตุผล</th>
+            <th>สถานะเอกสาร</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            *ngFor="let doc of documents"
+            [class.row-selected]="isSelected(doc.id)"
+            [class.row-disabled]="!isPending(doc)"
+          >
+            <td class="col-checkbox">
+              <input
+                type="checkbox"
+                [id]="'chk-' + doc.id"
+                [checked]="isSelected(doc.id)"
+                [disabled]="!isPending(doc)"
+                (change)="toggleSelect(doc.id)"
+                class="checkbox"
+              />
+            </td>
+            <td class="col-desc">{{ doc.description }}</td>
+            <td class="col-detail">{{ doc.approvalReason }}</td>
+            <td class="col-status">
+              <span [class]="'badge ' + getStatusClass(doc.status)">
+                {{ doc.statusText }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!isLoading() && documents.length === 0" class="empty-state">
+      ไม่พบข้อมูลเอกสาร
+    </div>
+  </div>
+
+  <!-- Modals -->
+  <app-approve-modal
+    [isOpen]="showApproveModal"
+    (confirmed)="onApproveConfirmed($event)"
+    (cancelled)="onModalCancelled()"
+  ></app-approve-modal>
+
+  <app-reject-modal
+    [isOpen]="showRejectModal"
+    (confirmed)="onRejectConfirmed($event)"
+    (cancelled)="onModalCancelled()"
+  ></app-reject-modal>
+</div>
